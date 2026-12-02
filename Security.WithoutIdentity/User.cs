@@ -1,4 +1,4 @@
-namespace Security.Presentation;
+namespace Security.WithoutIdentity;
 
 internal sealed class User
 {

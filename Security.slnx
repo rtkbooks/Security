@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Security.Identity/Security.Identity.csproj" />
+  <Project Path="Security.WithoutIdentity\Security.WithoutIdentity.csproj" />
+</Solution>

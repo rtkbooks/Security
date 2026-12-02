@@ -1,7 +1,7 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
-using Security.Presentation;
+using Security.WithoutIdentity;
 
 var builder = WebApplication.CreateBuilder(args);
 

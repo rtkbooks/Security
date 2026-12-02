@@ -1,0 +1,16 @@
+@hostAddress = http://localhost:5237
+
+### login
+POST {{hostAddress}}/login
+
+### logout
+POST {{hostAddress}}/logout
+
+### public
+GET {{hostAddress}}/public
+
+### profile
+GET {{hostAddress}}/profile
+
+### admin
+GET {{hostAddress}}/admin

@@ -1,16 +1,85 @@
 @hostAddress = http://localhost:5237
 
-### login
-POST {{hostAddress}}/login
+### Clear any saved login — 200
+POST {{hostAddress}}/sign-out
 
-### logout
-POST {{hostAddress}}/logout
-
-### public
+### Public endpoint as an anonymous user — 200
 GET {{hostAddress}}/public
 
-### profile
+### Sign up as a Customer — 200
+POST {{hostAddress}}/sign-up
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "password": "AliceDemo123!",
+  "name": "Alice",
+  "role": "Customer"
+}
+
+### Reject a duplicate username — 409
+POST {{hostAddress}}/sign-up
+Content-Type: application/json
+
+{
+  "username": "ALICE",
+  "password": "AliceDemo123!",
+  "name": "Another Alice",
+  "role": "Customer"
+}
+
+### Reject the wrong password — 401
+POST {{hostAddress}}/sign-in
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "password": "wrong-password"
+}
+
+### Sign in as a Customer — 200 and Set-Cookie
+POST {{hostAddress}}/sign-in
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "password": "AliceDemo123!"
+}
+
+### View Alice's profile — 200
 GET {{hostAddress}}/profile
 
-### admin
+### Deny the Customer access to the admin panel — 403
 GET {{hostAddress}}/admin
+
+### Sign out Alice — 200
+POST {{hostAddress}}/sign-out
+
+### Confirm the profile is protected after sign-out
+GET {{hostAddress}}/profile
+
+### Create an Admin for the class demo — 200
+POST {{hostAddress}}/sign-up
+Content-Type: application/json
+
+{
+  "username": "alex",
+  "password": "AlexDemo123!",
+  "name": "Alex",
+  "role": "Admin"
+}
+
+### Sign in as Admin — 200
+POST {{hostAddress}}/sign-in
+Content-Type: application/json
+
+{
+  "username": "alex",
+  "password": "AlexDemo123!"
+}
+
+### Grant the Admin access to the admin panel — 200
+GET {{hostAddress}}/admin
+
+### Sign out Alex — 200
+POST {{hostAddress}}/sign-out
